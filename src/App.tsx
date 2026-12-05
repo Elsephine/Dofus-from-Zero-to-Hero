@@ -1,3 +1,4 @@
+import { NowelCard } from './Nowel';
 import { JobLevels, openJobTab } from './JobLevels';
 import { ItemImg } from './ui/ItemImg';
 import { GiftPopup } from './Gifts';
@@ -506,6 +507,7 @@ function Today({ profileId, isDone, onOpen }: { profileId: number; isDone: (p: n
   const offered = alm ? isDone(profileId, `alm-done:${alm.date}`) : false;
   return (
     <main className="today panel">
+      <NowelCard profileId={profileId} isDone={isDone} />
       <LastNote profileId={profileId} isDone={isDone} onOpen={onOpen} />
       <div className="today-top">
         <NowCard profileId={profileId} isDone={isDone} onOpen={onOpen} />

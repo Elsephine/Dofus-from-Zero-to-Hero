@@ -122,7 +122,7 @@ export function planRuns(todo: DungeonAch[]): Run[] {
 // ---------- Événements saisonniers (dates approximatives, elles varient chaque année) ----------
 export interface SeasonEvent { cat: string; label: string; start: [number, number]; end: [number, number]; hint: string }
 export const EVENTS: SeasonEvent[] = [
-  { cat: 'Île de Nowel', label: 'Nowel', start: [12, 15], end: [1, 6], hint: 'généralement de mi-décembre à début janvier' },
+  { cat: 'Île de Nowel', label: 'Nowel', start: [12, 1], end: [1, 10], hint: 'en décembre, jusqu’à début janvier' },
   { cat: 'Île de Pwâk', label: 'Pwâk', start: [3, 25], end: [4, 25], hint: 'généralement autour de Pâques' },
   { cat: 'Archipel de Vulkania', label: 'Vulkania', start: [7, 10], end: [8, 31], hint: 'généralement l’été' },
   { cat: 'Halouine', label: 'Halouine', start: [10, 20], end: [11, 5], hint: 'généralement fin octobre' },

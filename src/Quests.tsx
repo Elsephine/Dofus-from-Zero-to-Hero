@@ -1,4 +1,5 @@
 // Onglet Quêtes : répétables (journalières / hebdomadaires) et alignement de Bonta (100 quêtes + les 3 ordres).
+import { NowelCard } from './Nowel';
 import { useMemo, useState } from 'react';
 import { CalendarClock, Egg, Repeat, Shield, Star } from 'lucide-react';
 import { bontaOrders, bontaQuests, repeatables, QUESTS_VERSION, type BontaOrder } from './data/jeu/quetes';
@@ -52,6 +53,7 @@ function Repeatables({ profileId, isDone }: { profileId: number; isDone: IsDone 
   };
   return (
     <section className="rep">
+      <NowelCard profileId={profileId} isDone={isDone} />
       <div className="rep-intro">
         <CalendarClock size={18} />
         <span>Mets une <Star size={13} className="inline-star" /> aux quêtes que tu fais : elles seront rappelées sur l’accueil tant qu’elles ne sont pas faites. Remise à zéro dans <b>{resetIn('j')}</b> (journalières) et <b>{resetIn('h')}</b> (hebdomadaires), heure de Paris.</span>

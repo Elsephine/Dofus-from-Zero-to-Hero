@@ -12,6 +12,13 @@ qs = R(f'{D}/quests.json')
 # Répétables : 1 = chaque jour, 2 = chaque semaine. On écarte l'Almanax (onglet dédié), les événements saisonniers,
 # Temporis et ce qui est réservé à Brâkmar (on joue Bonta).
 SKIP = {'Almanax', 'Île de Nowel', 'Archipel de Vulkania', 'Île de Pwâk', 'Événements', 'Temporis', 'Brâkmar', 'Alignement Brâkmar'}
+# Quêtes journalières de l'événement Nowel (affichées pendant l'événement) : une seule ligne par nom
+# (« Joyeux Nowel » existe en une version par tranche de niveau).
+nowel, seen = [], set()
+for q in sorted(qs, key=lambda q: (q['levelMin'], q['id'])):
+    n = T(q['nameId'])
+    if cats.get(q['categoryId']) == 'Île de Nowel' and q['repeatType'] == 1 and n and n not in seen:
+        seen.add(n); nowel.append({'id': q['id'], 'n': n, 'z': 'Nowel', 'l': q['levelMin'], 'f': 'j'})
 rep = []
 for q in qs:
     if q['repeatType'] not in (1, 2) or cats.get(q['categoryId']) in SKIP or not T(q['nameId']): continue
@@ -51,6 +58,8 @@ with open(OUT, 'w') as f:
     f.write(f'export const QUESTS_VERSION = "{VER}";\n')
     f.write('/** Quêtes répétables : f = j (chaque jour) ou h (chaque semaine), z = zone, l = niveau minimum. */\n')
     f.write('export const repeatables: RepQuest[] = ' + json.dumps(rep, ensure_ascii=False) + ';\n')
+    f.write("/** Quêtes journalières de l'événement Nowel (une ligne par nom). */\n")
+    f.write('export const nowelDaily: RepQuest[] = ' + json.dumps(nowel, ensure_ascii=False) + ';\n')
     f.write("/** Quêtes d'alignement de Bonta, a = numéro (niveau d'alignement requis + 1). */\n")
     f.write('export const bontaQuests: AlignQuest[] = ' + json.dumps(num, ensure_ascii=False) + ';\n')
     f.write('/** Les 3 ordres de Bonta et leurs apprentissages successifs. */\n')
