@@ -1,5 +1,6 @@
 // Codes cadeaux Dofus : partagés par l'équipe, pop-up quand un nouveau code arrive, « utilisé » coché par personnage.
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import { Gift as GiftIcon } from 'lucide-react';
 import { addGift, deleteGift, isDone, listGifts, toggle, useProgress, type Gift } from './model/progress';
 import { profiles } from './model/profiles';
@@ -38,8 +39,8 @@ export function GiftPopup({ profileId }: { profileId: number }) {
   if (!g) return null;
   const who = profiles.find(p => p.id === g.added_by);
   const close = () => { markSeen(profileId, g.id); setCopied(false); setTick(t => t + 1); };
-  return (
-    <div className="modal" onClick={close}>
+  return createPortal(
+    <div className="modal gift-modal" onClick={close}>
       <div className="panel gift-pop" onClick={e => e.stopPropagation()}>
         <GiftIcon size={34} className="gift-ic" />
         <h2>Nouveau code cadeau !</h2>
@@ -54,8 +55,7 @@ export function GiftPopup({ profileId }: { profileId: number }) {
           <button onClick={close}>Plus tard</button>
         </div>
       </div>
-    </div>
-  );
+    </div>, document.body);
 }
 
 /** Bloc de la page Outils : liste des codes en cours + ajout. */

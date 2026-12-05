@@ -1598,3 +1598,8 @@ body[data-theme="dark"] .bell-menu, body[data-theme="dark"] .top .dd-menu { back
 .nowel-card li.done { opacity: .55; } .nowel-card li.done .nm { text-decoration: line-through; }
 .today > * { flex-shrink: 0; }
 @media (max-width: 600px) { .nowel-card::after { display: none; } }
+.gift-modal { z-index: 300; }
+.gift-pop { max-height: 90vh; overflow: auto; }
+.nowel-card .who { display: flex; gap: 3px; flex-shrink: 0; }
+.nowel-card .who img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; }
+.nowel-card .who img.no { filter: grayscale(1); opacity: .35; } .nowel-card .who img.ok { box-shadow: 0 0 0 2px var(--ok2, #3aa76d); }
